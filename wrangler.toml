@@ -6,4 +6,8 @@ pages_build_output_dir = ".vercel/output/static"
 [[d1_databases]]
 binding = "DB"
 database_name = "rezq"
-database_id = "PLACEHOLDER"
+database_id = "cd06eddf-8416-4e83-ab8a-8eb646e5a002"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "d0a8a63da8124fdab6a5cf87d06175b1"

@@ -312,3 +312,47 @@ lines.push('SELECT (SELECT COUNT(*) FROM jobs) AS jobs, (SELECT COUNT(*) FROM sk
 
 writeFileSync(join(root, 'db/seed.sql'), lines.join('\n') + '\n', 'utf8');
 console.log(`wrote db/seed.sql — ${jobs.length} jobs, ${skills.length} skills`);
+
+// Snapshot for read-only fallback when D1 is unreachable or over quota.
+const snapshotJobs = jobs.map((job, index) => ({
+  id: index + 1,
+  slug: job.slug,
+  title: job.title,
+  client: job.client,
+  client_kind: job.client_kind,
+  category: job.category,
+  summary: job.summary,
+  body: job.body,
+  budget_min: job.budget_min,
+  budget_max: job.budget_max,
+  currency: 'EGP',
+  duration_days: job.duration_days,
+  posted_at: at(job.offsetMin),
+  location: job.location,
+  source: 'seed',
+  source_label: 'ملف البداية',
+  source_url: null,
+  tech: job.tech,
+  required: job.required,
+  status: job.slug === 'nextjs-speed-audit' ? 'applied' : 'open',
+  created_at: at(job.offsetMin + 5),
+}));
+
+const snapshot = {
+  generated_at: new Date().toISOString(),
+  skills,
+  jobs: snapshotJobs,
+  proposals: [],
+  applications: [
+    {
+      id: 1,
+      job_id: snapshotJobs.findIndex((job) => job.slug === 'nextjs-speed-audit') + 1,
+      proposal_id: null,
+      applied_at: at(590),
+      channel: 'لينك',
+      note: 'اتبعت من لينك الطلب',
+    },
+  ],
+};
+writeFileSync(join(root, 'data/snapshot.json'), JSON.stringify(snapshot, null, 2), 'utf8');
+console.log('wrote data/snapshot.json —', snapshotJobs.length, 'jobs');

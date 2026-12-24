@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import JobRow from '@/components/JobRow';
 import JournalMotion from '@/components/JournalMotion';
-import { countApplied, listJobs, listSkills } from '@/lib/queries';
+import { countApplied, getDataMode, listJobs, listSkills } from '@/lib/queries';
 import { scoreJob } from '@/lib/score';
 import { arNumber, arPercent, dayKey, formatLongDate, toArabicDigits } from '@/lib/format';
 
@@ -15,7 +15,8 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
   const source = searchParams.src ?? 'all';
   const sort = searchParams.sort ?? 'score';
 
-  const [jobs, skills, appliedCount] = await Promise.all([
+  const [mode, jobs, skills, appliedCount] = await Promise.all([
+    getDataMode(),
     listJobs({ category, source, limit: 80 }),
     listSkills(),
     countApplied(),
@@ -48,6 +49,13 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
   return (
     <main>
       <JournalMotion />
+
+      {mode === 'snapshot' ? (
+        <p className="status-line" style={{ marginTop: 16 }}>
+          الجرنال دلوقتي شغال على آخر نسخة محفوظة من الطلبات — القراءة الحية والحفظ على D1 موقوفين
+          مؤقتًا لحد ما حد الاستخدام اليومي للحساب يرجع، وبعدها الداتا بترجع تتحدّث لوحدها
+        </p>
+      ) : null}
 
       <section className="stats" aria-label="أرقام العدد">
         <div className="stat">
