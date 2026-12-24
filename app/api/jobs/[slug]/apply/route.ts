@@ -40,6 +40,15 @@ export async function POST(request: Request, { params }: { params: { slug: strin
 
     return NextResponse.json({ applied_at: now, proposal_id: proposalRow?.id ?? null, edited });
   } catch (error) {
-    return NextResponse.json({ error: (error as Error).message }, { status: 500 });
+    const message = (error as Error).message ?? '';
+    const storageDown = /D1|SQLITE|no such table|quota/i.test(message);
+    return NextResponse.json(
+      {
+        error: storageDown
+          ? 'الحفظ في القاعدة متوقف مؤقتًا — العرض لسه شغال عندك، جرّب تسجيل التقديم بعد شوية'
+          : message,
+      },
+      { status: storageDown ? 503 : 500 },
+    );
   }
 }

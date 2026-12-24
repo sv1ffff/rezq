@@ -10,7 +10,16 @@ export async function GET() {
     const jobs = await listJobs({ limit: 60 });
     return NextResponse.json({ jobs });
   } catch (error) {
-    return NextResponse.json({ error: (error as Error).message }, { status: 500 });
+    const message = (error as Error).message ?? '';
+    const storageDown = /D1|SQLITE|no such table|quota/i.test(message);
+    return NextResponse.json(
+      {
+        error: storageDown
+          ? 'قاعدة البيانات متوقفة مؤقتًا — الطلب مش اتحفظ، جرّب تاني بعد شوية'
+          : message,
+      },
+      { status: storageDown ? 503 : 500 },
+    );
   }
 }
 
@@ -68,6 +77,15 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ slug }, { status: 201 });
   } catch (error) {
-    return NextResponse.json({ error: (error as Error).message }, { status: 500 });
+    const message = (error as Error).message ?? '';
+    const storageDown = /D1|SQLITE|no such table|quota/i.test(message);
+    return NextResponse.json(
+      {
+        error: storageDown
+          ? 'قاعدة البيانات متوقفة مؤقتًا — الطلب مش اتحفظ، جرّب تاني بعد شوية'
+          : message,
+      },
+      { status: storageDown ? 503 : 500 },
+    );
   }
 }
