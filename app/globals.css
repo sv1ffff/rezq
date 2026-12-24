@@ -126,7 +126,7 @@ select {
   font-family: var(--serif);
   font-weight: 700;
   font-size: clamp(66px, 17vw, 150px);
-  line-height: 0.86;
+  line-height: 1.02;
   letter-spacing: 0;
   margin: 4px 0 14px;
   color: var(--ink);
@@ -154,7 +154,7 @@ select {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-soft);
-  padding: 8px 0 14px;
+  padding: 14px 0 16px;
 }
 
 .masthead__tagline b {
