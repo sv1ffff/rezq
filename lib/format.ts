@@ -104,7 +104,7 @@ export function durationLabel(days: number | null | undefined): string {
 }
 
 export function budgetLabel(min: number | null, max: number | null): string {
-  if (min && max && min !== max) return `${arNumber(min)} – ${arNumber(max)} جنيه`;
+  if (min && max && min !== max) return `من ${arNumber(min)} لـ ${arNumber(max)} جنيه`;
   const single = max ?? min;
   return arMoney(single);
 }

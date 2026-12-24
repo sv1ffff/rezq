@@ -1,7 +1,7 @@
 #!/bin/bash
 set -u
 GH=$(cat /home/sandbox/.vault/github-token-sv1ffff-9a5db3/password)
-RUN=51582973788
+RUN=51583343519
 AID=$(curl -s -H "Authorization: token $GH" "https://api.github.com/repos/sv1ffff/rezq/actions/runs/$RUN/artifacts" | jq -r '.artifacts[0].id')
 echo "artifact=$AID"
 curl -sL -H "Authorization: token $GH" "https://api.github.com/repos/sv1ffff/rezq/actions/artifacts/$AID/zip" -o /tmp/pages.zip
