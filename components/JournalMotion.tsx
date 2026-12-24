@@ -22,27 +22,20 @@ export default function JournalMotion() {
         transformOrigin: 'center center',
       });
 
-      gsap.from('[data-wordmark]', {
-        opacity: 0,
-        y: 18,
-        filter: 'blur(6px)',
-        duration: 1,
-        ease: 'power3.out',
-        delay: 0.05,
-      });
+      gsap.fromTo(
+        '[data-wordmark]',
+        { opacity: 0.001, y: 10, filter: 'blur(4px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', clearProps: 'filter,transform' },
+      );
 
       const rows = gsap.utils.toArray<HTMLElement>('[data-row]');
       if (rows.length) {
-        gsap.from(rows, {
-          opacity: 0,
-          y: 16,
-          filter: 'blur(3px)',
-          duration: 0.62,
-          ease: 'power3.out',
-          stagger: 0.055,
-          delay: 0.18,
-          clearProps: 'filter',
-        });
+        // Transform only: rows stay readable even if the tween is interrupted.
+        gsap.fromTo(
+          rows,
+          { y: 14 },
+          { y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05, delay: 0.1, clearProps: 'transform' },
+        );
       }
 
       gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
