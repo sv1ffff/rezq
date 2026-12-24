@@ -122,13 +122,13 @@ select {
 .wordmark {
   display: block;
   text-align: center;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.14em;
   font-family: var(--serif);
   font-weight: 700;
   font-size: clamp(66px, 17vw, 150px);
   line-height: 0.86;
   letter-spacing: 0;
-  margin: 4px 0 10px;
+  margin: 4px 0 14px;
   color: var(--ink);
 }
 
