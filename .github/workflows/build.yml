@@ -17,7 +17,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Type check
         continue-on-error: true
-        run: npx --yes typescript@5.6.3 tsc --noEmit
+        run: npx tsc --noEmit
 
       - name: Build for Cloudflare Pages
         run: npx --yes @cloudflare/next-on-pages@1
