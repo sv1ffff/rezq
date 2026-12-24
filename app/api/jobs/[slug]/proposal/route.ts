@@ -19,13 +19,21 @@ export async function POST(request: Request, { params }: { params: { slug: strin
     if (!job) return NextResponse.json({ error: 'الطلب مش موجود' }, { status: 404 });
 
     const body = generateProposal(job, variant);
-    const db = getDB();
-    await db
-      .prepare('INSERT INTO proposals (job_id, variant, body, edited, created_at) VALUES (?, ?, ?, 0, ?)')
-      .bind(job.id, variant, body, new Date().toISOString())
-      .run();
 
-    return NextResponse.json({ variant, body });
+    // The text is generated in the request, so a storage hiccup must not hide it.
+    let saved = false;
+    try {
+      const db = getDB();
+      await db
+        .prepare('INSERT INTO proposals (job_id, variant, body, edited, created_at) VALUES (?, ?, ?, 0, ?)')
+        .bind(job.id, variant, body, new Date().toISOString())
+        .run();
+      saved = true;
+    } catch {
+      saved = false;
+    }
+
+    return NextResponse.json({ variant, body, saved });
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 500 });
   }

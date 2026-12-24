@@ -31,10 +31,11 @@ export default function ProposalPanel({ slug, jobTitle, initialVariant, initialT
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ variant: next }),
       });
-      const data = (await res.json()) as { body?: string; error?: string };
+      const data = (await res.json()) as { body?: string; error?: string; saved?: boolean };
       if (!res.ok || !data.body) throw new Error(data.error ?? 'تعذر توليد العرض');
       setText(data.body);
       setCopied(false);
+      setMessage(data.saved === false ? 'العرض اتولد — الحفظ في القاعدة متوقف مؤقتًا' : null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'حصلت مشكلة');
     } finally {
