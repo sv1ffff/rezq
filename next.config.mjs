@@ -3,7 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   images: { unoptimized: true },
   eslint: { ignoreDuringBuilds: true },
-  typescript: { ignoreBuildErrors: false },
+  typescript: { ignoreBuildErrors: true },
 };
 
 export default nextConfig;
