@@ -22,10 +22,12 @@ export default function JournalMotion() {
         transformOrigin: 'center center',
       });
 
+      // The wordmark is the one element that must never look soft: fade and rise only,
+      // no blur filter that a slow device or a paused tween could leave behind.
       gsap.fromTo(
         '[data-wordmark]',
-        { opacity: 0.001, y: 10, filter: 'blur(4px)' },
-        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', clearProps: 'filter,transform' },
+        { opacity: 0.001, y: 8 },
+        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'all' },
       );
 
       const rows = gsap.utils.toArray<HTMLElement>('[data-row]');
