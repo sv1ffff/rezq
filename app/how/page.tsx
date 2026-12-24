@@ -16,7 +16,7 @@ export default function HowPage() {
     <main className="article">
       <JournalMotion />
       <div className="crumb">
-        <Link href="/">جرنال النهاردة</Link> / إزاي الدرجة بتتحسب
+        <Link href="/journal">جرنال النهاردة</Link> / إزاي الدرجة بتتحسب
       </div>
       <div className="prose">
         <h1>إزاي درجة التوافق بتتحسب</h1>

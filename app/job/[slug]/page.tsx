@@ -43,7 +43,7 @@ export default async function JobPage({ params }: Props) {
     <main className="article">
       <JournalMotion />
       <div className="crumb">
-        <Link href="/">جرنال النهاردة</Link> / {job.category} / {job.client ?? 'عميل'}
+        <Link href="/journal">جرنال النهاردة</Link> / {job.category} / {job.client ?? 'عميل'}
       </div>
 
       <header className="article__head">

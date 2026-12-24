@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>العدد {toArabicDigits(issueNumber(now))} · يومية</span>
           </div>
           <div className="rule-double" data-rule />
-          <a href="/" aria-label="رِزق — الصفحة الرئيسية">
+          <a href="/journal" aria-label="رِزق — الصفحة الرئيسية">
             <span className="wordmark" data-wordmark>
               رِزق
             </span>

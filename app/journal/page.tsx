@@ -98,7 +98,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
       </p>
 
       <nav className="nav" aria-label="أقسام الموقع">
-        <Link href="/" aria-current="page">
+        <Link href="/journal" aria-current="page">
           جرنال النهاردة
         </Link>
         <Link href="/add">أضف طلب</Link>

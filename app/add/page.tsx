@@ -17,7 +17,7 @@ export default function AddPage() {
     <main className="article">
       <JournalMotion />
       <div className="crumb">
-        <Link href="/">جرنال النهاردة</Link> / أضف طلب
+        <Link href="/journal">جرنال النهاردة</Link> / أضف طلب
       </div>
       <header className="article__head">
         <h1 className="article__title">أضف طلب للجرنال</h1>
