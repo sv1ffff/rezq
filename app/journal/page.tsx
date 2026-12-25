@@ -59,10 +59,10 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
 
       <section className="stats" aria-label="أرقام العدد">
         <div className="stat">
-          <span className="stat__value" data-count={todaysJobs.length}>
-            {toArabicDigits(todaysJobs.length)}
+          <span className="stat__value" data-count={jobs.length}>
+            {toArabicDigits(jobs.length)}
           </span>
-          <span className="stat__label">طلب نزل النهاردة</span>
+          <span className="stat__label">طلب في العدد</span>
         </div>
         <div className="stat">
           <span className="stat__value" data-count={topScore} data-suffix="٪">
@@ -88,7 +88,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Sear
       <p className="lede">
         {scored.length > 0 ? (
           <>
-            النهاردة <b>{toArabicDigits(jobs.length)}</b> طلب في الجرنال، أعلاها توافق{' '}
+            في العدد <b>{toArabicDigits(jobs.length)}</b> طلب، أعلاها توافق{' '}
             <b>{arPercent(topScore)}</b> على {lead.job.title.split(' ').slice(0, 4).join(' ')}. كل طلب
             جنبه درجة محسوبة من مهاراتك الحقيقية وعرض عربي جاهز تعدّله قبل ما تبعته.
           </>
