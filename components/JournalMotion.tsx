@@ -35,21 +35,7 @@ export default function JournalMotion() {
         );
       }
 
-      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
-        const target = Number(el.dataset.count ?? '0');
-        const suffix = el.dataset.suffix ?? '';
-        const prefix = el.dataset.prefix ?? '';
-        const proxy = { value: 0 };
-        gsap.to(proxy, {
-          value: target,
-          duration: 1.1,
-          ease: 'power2.out',
-          delay: 0.2,
-          onUpdate: () => {
-            el.textContent = `${prefix}${toArabicDigits(Math.round(proxy.value))}${suffix}`;
-          },
-        });
-      });
+      // Numbers are set type, not counters: they read the same on every device and screenshot.
 
       gsap.utils.toArray<HTMLElement>('[data-bar]').forEach((el) => {
         const ratio = Number(el.dataset.bar ?? '0');
